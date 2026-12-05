@@ -19,7 +19,7 @@ edits applied in `select_candidates.py`.
 | 2. Candidates | `sample_candidates.py --draws 16` | 80 samples per state from a2 (eval protocol: temperature 1.0, top_p 0.95, top_k 20, thinking on), cut into 16 sets of 5. |
 | 3. Labels | `ARBITER_REASONING_EFFORT=medium select_candidates.py --explain --min-distinct 2` | GPT-6.1-sol (effort medium) writes 2–3 sentences, then picks; sets with one distinct action are skipped and duplicate action sets across draws removed. |
 | 4. Training rows | `build_arm_data.py --cot` | Target = `<think>` teacher reason `</think>` + `{"selection": N}`, candidates in labeling order (the reason cites "Candidate N"); 33,338 rows. |
-| 5. Training | `train_arm.sh` with `MODE=sel TUNER=full` | a2's own SFT recipe: full-parameter, vision frozen, lr 3e-6 cosine, warmup 0.1, 3 epochs, global batch 64, adam β2 0.999, ZeRO-2 offload; 1,563 steps. |
+| 5. Training | `train_arm.sh` with `MODE=sel TUNER=full` | a2's own SFT recipe: full-parameter, vision frozen, lr 3e-6 cosine, warmup 0.1, 3 epochs, global batch 64, adam β2 0.999, ZeRO-2 offload; 1,563 steps. The released script runs this in one go; WDM itself ran its first 521 steps on 4 GPUs and continued from those weights on 8 GPUs (same learning-rate schedule, optimizer moments restarted). |
 | 6. Online use | harness hook `OSTG_ARM_SELECT=5` → `select_candidates.select_live` | Sample 5 responses per step, WDM picks one. |
 
 Without `--cot`, `build_arm_data.py` re-shuffles candidates per state because the teacher favours the first shown
