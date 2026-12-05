@@ -20,9 +20,9 @@ corpus and the 544 v11 task definitions). a2 weights: `9b/` in
 | `cua_sft/data/` | Rollouts → SFT samples: trajectory reader, judge (`trajaudit`), arbitration (`arb`), curation, ending normalisation (`terminalfix`), builder, gates (`verify`, `corpusaudit`), ms-swift export. See [docs/DATA_PIPELINE.md](docs/DATA_PIPELINE.md). |
 | `training/train_sft.sh` | The a2 recipe (ms-swift, full-parameter, lr 3e-6, 3 epochs, global batch 64). |
 | `selector/` | WDM: candidate sampling, teacher labeling, training rows, training, online selection. See [selector/README.md](selector/README.md). |
-| `harness/` | Patch on OSWorld `091f5ef1` used for every rollout and evaluation, and what each change does. |
-| `eval/` | The a2 evaluation run's runner args and serving record. |
-| `third_party/action_reward_models/` | The selection prompt WDM uses, from [action-reward-models](https://github.com/piotr-teterwak/action-reward-models) `4d6dfff`. |
+| `harness/` | Patch on OSWorld `091f5ef1` that rebuilds the harness of the a2 evaluation (the teacher rollouts ran on an earlier state of the same modified tree, 2026-08-14), and what each change does. |
+| `eval/` | Runner args and serving record of the a2 evaluation (the 100-task shard). |
+| `third_party/action_reward_models/` | The selection prompt WDM uses, from [action-reward-models](https://github.com/piotr-teterwak/action-reward-models) `4d6dfff` with a two-line change (see its README). |
 
 ## Setup
 
@@ -33,10 +33,10 @@ git am ../cua-sft/harness/osworld-verified-a8b2448.patch   # tree hash 74b061048
 export OSWORLD_ROOT=$PWD && cd ../cua-sft
 
 # 2. build SFT data from a rollout directory (needs OSWorld's venv: the builder imports mm_agents.qwen)
-bash cua_sft/data/pipeline.sh RESULT_DIR TASKS_DIR OUT
+bash cua_sft/data/pipeline.sh RESULT_DIR TASKS_DIR SFT_DIR
 
 # 3. train
-MODEL=Qwen/Qwen3.5-9B DATA=OUT/train_swift.jsonl OUT=out/a2 bash training/train_sft.sh
+MODEL=Qwen/Qwen3.5-9B DATA=SFT_DIR/train_swift.jsonl OUT=out/a2 bash training/train_sft.sh
 ```
 
 Training used ms-swift 4.5.0.dev0 (git), transformers 5.x, DeepSpeed (zero2_offload), PyTorch with `sdpa`
