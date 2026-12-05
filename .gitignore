@@ -1,6 +1,6 @@
 __pycache__/
 *.pyc
 .env
-out/
-data/
-results/
+/out/
+/data/
+/results/
