@@ -9,7 +9,9 @@ OSWorld-style tasks, plus **WDM**, a trained action selector that picks among th
   with reasons.
 
 Data: [`DanielYanCua/cua-sft`](https://huggingface.co/datasets/DanielYanCua/cua-sft) on Hugging Face (r5 SFT
-corpus and the 544 v11 task definitions).
+corpus and the 544 v11 task definitions). a2 weights: `9b/` in
+[`DanielYanCua/osworld-verified-sft-qwen3.5`](https://huggingface.co/DanielYanCua/osworld-verified-sft-qwen3.5)
+(bf16 safetensors of checkpoint-306).
 
 ## Results (OSWorld-Verified, pass = score 1)
 
