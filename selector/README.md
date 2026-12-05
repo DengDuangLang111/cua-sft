@@ -5,20 +5,7 @@ current screenshot and the 5 candidates, writes a short reason in its think bloc
 The chosen candidate is executed and kept in history. The actor is unchanged.
 
 WDM = Qwen3.5-9B initialised from a2, full-parameter SFT on GPT-6.1-sol selections with the teacher's reasons
-(released checkpoint: `armsel9b-r5k16cot-20261011-full8b`, step 1,563).
-
-## Results
-
-OSWorld-Verified eval50 (50 non-proxy tasks, 5 of them infeasible), one run each, temperature 1.0, pass = score 1:
-
-| Setting | Pass | Mean score |
-|---|---|---|
-| a2 alone (1 response / step) | 34/50 (68%) | 0.698 |
-| a2 + GPT-6.1-sol selector (effort high) | 39/50 (78%) | 0.798 |
-| **a2 + WDM** | **39/50 (78%)** | **0.798** |
-
-Held-out agreement with GPT-6.1-sol labels (2,876 states from 192 tasks never trained on): WDM 71.8%; a2 as an
-untrained selector 51.3%; majority action 42%; GPT relabelling itself with a different candidate order 87.1%.
+(checkpoint used in our experiments: `armsel9b-r5k16cot-20261011-full8b`, step 1,563).
 
 ## Pipeline
 

@@ -13,17 +13,6 @@ corpus and the 544 v11 task definitions). a2 weights: `9b/` in
 [`DanielYanCua/osworld-verified-sft-qwen3.5`](https://huggingface.co/DanielYanCua/osworld-verified-sft-qwen3.5)
 (bf16 safetensors of checkpoint-306).
 
-## Results (OSWorld-Verified, pass = score 1)
-
-| Model | Verified 361 | eval50 (non-proxy) |
-|---|---|---|
-| **a2** (Qwen3.5-9B SFT) | **201/361 (55.7%)** | 34/50 (68%) |
-| a2 + GPT-6.1-sol selector (5 candidates / step) | — | 39/50 (78%) |
-| **a2 + WDM** (5 candidates / step) | — | **39/50 (78%)** |
-
-Protocol: 50 steps, 3 s pause after each action, temperature 1.0, top_p 0.95, top_k 20, thinking on, Docker VM at
-1920×1080. Each number is a single run; a re-run of the same weights flips about 23% of tasks (5–6 points).
-
 ## Layout
 
 | Path | Contents |
